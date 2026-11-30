@@ -1,14 +1,14 @@
 # Unmanned Store Anomaly — 무인 상점 이상행동 인식
 
 무인 아이스크림 할인점 CCTV 를 가정하고, 사람의 **2D 자세(Pose)** 로 매장 안 이상행동을 찾는 개인 프로젝트입니다.
-Vision AI 과정 2D 자세추정 수업에서 시작했고, 학습 영상은 3팀 5명이 함께 촬영했습니다 (정리·학습·평가는 개인 작업).
+학습 영상은 5명의 동작을 직접 촬영했고, 정리·학습·평가는 개인 작업입니다.
 
 - 입력: 핸드폰으로 찍은 RGB 영상 (정면·측면, 11/23 뒷모습 추가)
 - 방법: YOLO Pose → COCO 17 Keypoint → 정규화 Feature → Frame 을 시간 순서로 묶은 Sequence
 - 목표: 기물 파손·폭력·배회·절도 의심·응급(쓰러짐) 동작을 Sequence 로 구분
 
 왜 이렇게 만들었는지(원본을 그대로 둔 이유, YOLO 를 고른 이유, 정규화·라벨·구간·개인정보 결정)는 [기술 결정 기록](docs/DESIGN_DECISIONS.md)에 숫자와 함께 적었습니다.
-정규화 방식 비교(수업의 이미지 기준 vs 몸 기준)는 [정규화 비교 분석](docs/NORMALIZATION_ANALYSIS.md), 동작 분류 Baseline(수업 6일차 방식 vs 3팀 방식)은 [Baseline 성능평가](docs/BASELINE_EVALUATION.md), 전체 문서 목록은 [docs/README.md](docs/README.md).
+정규화 방식 비교(이미지 기준 vs 몸 기준)는 [정규화 비교 분석](docs/NORMALIZATION_ANALYSIS.md), 동작 분류 Baseline(두 가지 방식 비교)은 [Baseline 성능평가](docs/BASELINE_EVALUATION.md), 전체 문서 목록은 [docs/README.md](docs/README.md).
 
 **영상을 더 찍거나 다시 학습해서 서비스 모델을 바꿀 때는 [Runbook](docs/RETRAIN_RUNBOOK.md) 순서대로** (사람이 적는 칸, 새 사람·새 방향 넣는 법, 서비스 `update_model.sh` 까지).
 
